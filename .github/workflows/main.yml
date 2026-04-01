@@ -1,0 +1,36 @@
+---
+name: "simple github action workflow"
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: "Running date command"
+        run: date
+
+      - name: "Getting OS details"
+        run: cat /etc/os-release
+
+      - name: "Current Working Directory And its Contents Before packer"
+        run: |
+          pwd
+          ls -l
+
+      - name: "Installing Packer"
+        run: |
+          wget https://releases.hashicorp.com/packer/1.15.1/packer_1.15.1_linux_amd64.zip
+          unzip packer_1.15.1_linux_amd64.zip
+
+      - name: "Current Working Directory And its Contents After packer"
+        run: |
+          pwd
+          ls -l
